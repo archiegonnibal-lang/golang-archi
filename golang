@@ -1,0 +1,31 @@
+package main
+
+import (
+	"fmt"
+	"math/rand"
+	"time"
+)
+
+func main() {
+	// Инициализация генератора случайных чисел
+	// Важно: rand.Seed() устарел. Используйте NewSource с горутиной для инициализации:
+	// source := rand.NewSource(time.Now().UnixNano())
+	// r := rand.New(source)
+
+	// Пример инициализации:
+	rand.Seed(time.Now().UnixNano())
+
+	// Генерация случайного целого числа в диапазоне от 0 до 100 (включительно)
+	randomInt := rand.Intn(101)
+	fmt.Println("Случайное целое число:", randomInt)
+
+	// Генерация случайного числа с плавающей запятой (0.0 <= x < 1.0)
+	randomFloat := rand.Float64()
+	fmt.Println("Случайное число с плавающей запятой:", randomFloat)
+
+	// Масштабирование до нужного диапазона (например, от 10 до 50)
+	min := 10
+	max := 50
+	randomScaledInt := min + rand.Intn(max-min+1)
+	fmt.Println("Случайное число в диапазоне от", min, "до", max, ":", randomScaledInt)
+}
